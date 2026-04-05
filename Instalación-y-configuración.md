@@ -13,7 +13,7 @@
 ### 1. Clonar el repositorio
 
 ```bash
-git clone <url-repositorio-backend>
+git clone <https://github.com/AlejandroBravoDev/ecoTurismoBackend.git>
 cd ecoturismorisaralda-backend
 ```
 
