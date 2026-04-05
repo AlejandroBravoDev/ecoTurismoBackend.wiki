@@ -28,7 +28,7 @@ El sistema implementa autenticación basada en tokens con **Laravel Sanctum**:
 
 | Componente | Repositorio |
 |------------|-------------|
-| Backend (este repositorio) | `[]` |
+| Backend (este repositorio) | `[https://github.com/AlejandroBravoDev/ecoTurismoBackend.git]` |
 | Frontend | `[https://github.com/AlejandroBravoDev/ecoTurismoFrontend.git]` |
 
 ---
