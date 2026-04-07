@@ -1,78 +1,78 @@
 ## API
 
-### Descripción general
+### Overview
 
-La API REST de EcoTurismoRisaralda gestiona toda la comunicación entre el frontend y el backend.
+The EcoTurismoRisaralda REST API handles all communication between the frontend and the backend.
 
-- **Tipo:** API REST
-- **Protocolo:** HTTP / HTTPS
-- **Formato de datos:** JSON
+- **Type:** REST API
+- **Protocol:** HTTP / HTTPS
+- **Data format:** JSON
 - **Base URL (local):** `http://localhost:8000/api`
-- **Base URL (producción):** `https://ecoturismorisaralda.alejandrobravo.xyz/api`
+- **Base URL (production):** `https://ecoturismorisaralda.alejandrobravo.xyz/api`
 
-### Autenticación
+### Authentication
 
-Las rutas protegidas requieren un token Bearer en el encabezado:
+Protected routes require a Bearer token in the request header:
 
 ```http
 Authorization: Bearer {token}
 ```
 
-### Endpoints principales
+### Main Endpoints
 
-#### Autenticación
+#### Authentication
 
-| Método | Endpoint | Descripción | Auth |
+| Method | Endpoint | Description | Auth |
 |--------|----------|-------------|------|
-| `POST` | `/api/register` | Registrar usuario | No |
-| `POST` | `/api/login` | Iniciar sesión | No |
-| `GET` | `/api/me` | Usuario autenticado | Sí |
-| `POST` | `/api/logout` | Cerrar sesión | Sí |
+| `POST` | `/api/register` | Register user | No |
+| `POST` | `/api/login` | Log in | No |
+| `GET` | `/api/me` | Authenticated user | Yes |
+| `POST` | `/api/logout` | Log out | Yes |
 
-**Ejemplo — Login:**
+**Example — Login:**
 
 ```http
 POST /api/login
 Content-Type: application/json
 
 {
-  "email": "usuario@correo.com",
-  "password": "contraseña123"
+  "email": "user@mail.com",
+  "password": "password123"
 }
 ```
 
-**Respuesta exitosa:**
+**Successful response:**
 
 ```json
 {
-  "message": "Login exitoso",
+  "message": "Login successful",
   "token": "1|abc123def456...",
   "user": {
     "id": 1,
-    "name": "Juan Pérez",
-    "email": "usuario@correo.com",
+    "name": "John Doe",
+    "email": "user@mail.com",
     "role": "user"
   }
 }
 ```
 
-#### Lugares ecoturísticos
+#### Ecotourism Locations
 
-| Método | Endpoint | Descripción | Auth |
+| Method | Endpoint | Description | Auth |
 |--------|----------|-------------|------|
-| `GET` | `/api/lugares` | Listar lugares | No |
-| `GET` | `/api/lugares/{id}` | Detalle de un lugar | No |
-| `POST` | `/api/admin/lugares` | Crear lugar | Admin |
-| `PUT` | `/api/admin/lugares/{id}` | Actualizar lugar | Admin |
-| `DELETE` | `/api/admin/lugares/{id}` | Eliminar lugar | Admin |
+| `GET` | `/api/lugares` | List locations | No |
+| `GET` | `/api/lugares/{id}` | Location detail | No |
+| `POST` | `/api/admin/lugares` | Create location | Admin |
+| `PUT` | `/api/admin/lugares/{id}` | Update location | Admin |
+| `DELETE` | `/api/admin/lugares/{id}` | Delete location | Admin |
 
-**Ejemplo — Listar lugares:**
+**Example — List locations:**
 
 ```http
 GET /api/lugares?municipio=Pereira&per_page=12
 ```
 
-**Respuesta:**
+**Response:**
 
 ```json
 {
@@ -81,50 +81,50 @@ GET /api/lugares?municipio=Pereira&per_page=12
       "id": 1,
       "nombre": "Santuario Otún Quimbaya",
       "municipio": "Pereira",
-      "descripcion": "Reserva natural con gran biodiversidad...",
+      "descripcion": "Natural reserve with great biodiversity...",
       "imagen": "otun.jpg"
     }
   ]
 }
 ```
 
-#### Hospedajes ecoturísticos
+#### Ecotourism Lodgings
 
-| Método | Endpoint | Descripción | Auth |
+| Method | Endpoint | Description | Auth |
 |--------|----------|-------------|------|
-| `GET` | `/api/hospedajes` | Listar hospedajes | No |
-| `GET` | `/api/hospedajes/{id}` | Detalle de un hospedaje | No |
-| `POST` | `/api/admin/hospedajes` | Crear hospedaje | Admin |
-| `PUT` | `/api/admin/hospedajes/{id}` | Actualizar hospedaje | Admin |
-| `DELETE` | `/api/admin/hospedajes/{id}` | Eliminar hospedaje | Admin |
+| `GET` | `/api/hospedajes` | List lodgings | No |
+| `GET` | `/api/hospedajes/{id}` | Lodging detail | No |
+| `POST` | `/api/admin/hospedajes` | Create lodging | Admin |
+| `PUT` | `/api/admin/hospedajes/{id}` | Update lodging | Admin |
+| `DELETE` | `/api/admin/hospedajes/{id}` | Delete lodging | Admin |
 
-#### Reseñas
+#### Reviews
 
-| Método | Endpoint | Descripción | Auth |
+| Method | Endpoint | Description | Auth |
 |--------|----------|-------------|------|
-| `GET` | `/api/lugares/{id}/reviews` | Ver reseñas de un lugar | No |
-| `POST` | `/api/lugares/{id}/reviews` | Publicar reseña | Sí |
-| `DELETE` | `/api/reviews/{id}` | Eliminar reseña propia | Sí |
+| `GET` | `/api/lugares/{id}/reviews` | Get reviews for a location | No |
+| `POST` | `/api/lugares/{id}/reviews` | Submit a review | Yes |
+| `DELETE` | `/api/reviews/{id}` | Delete own review | Yes |
 
-#### Favoritos
+#### Favorites
 
-| Método | Endpoint | Descripción | Auth |
+| Method | Endpoint | Description | Auth |
 |--------|----------|-------------|------|
-| `GET` | `/api/favoritos` | Ver mis favoritos | Sí |
-| `POST` | `/api/favoritos/{lugar_id}` | Agregar a favoritos | Sí |
-| `DELETE` | `/api/favoritos/{lugar_id}` | Quitar de favoritos | Sí |
+| `GET` | `/api/favoritos` | Get my favorites | Yes |
+| `POST` | `/api/favoritos/{lugar_id}` | Add to favorites | Yes |
+| `DELETE` | `/api/favoritos/{lugar_id}` | Remove from favorites | Yes |
 
-#### Usuarios (Admin)
+#### Users (Admin)
 
-| Método | Endpoint | Descripción | Auth |
+| Method | Endpoint | Description | Auth |
 |--------|----------|-------------|------|
-| `GET` | `/api/admin/usuarios` | Listar usuarios | Admin |
-| `PUT` | `/api/admin/usuarios/{id}` | Actualizar usuario | Admin |
-| `DELETE` | `/api/admin/usuarios/{id}` | Eliminar usuario | Admin |
+| `GET` | `/api/admin/usuarios` | List users | Admin |
+| `PUT` | `/api/admin/usuarios/{id}` | Update user | Admin |
+| `DELETE` | `/api/admin/usuarios/{id}` | Delete user | Admin |
 
-### Seguridad de la API
+### API Security
 
-Las rutas administrativas están protegidas por middleware de rol:
+Administrative routes are protected by role-based middleware:
 
 ```php
 Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
@@ -134,16 +134,16 @@ Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
 });
 ```
 
-### Códigos de respuesta HTTP
+### HTTP Response Codes
 
-| Código | Significado |
-|--------|-------------|
-| `200` | Solicitud exitosa |
-| `201` | Recurso creado exitosamente |
-| `400` | Datos inválidos o solicitud incorrecta |
-| `401` | No autenticado |
-| `403` | No autorizado (sin permisos) |
-| `404` | Recurso no encontrado |
-| `500` | Error interno del servidor |
+| Code | Meaning |
+|------|---------|
+| `200` | Request successful |
+| `201` | Resource created successfully |
+| `400` | Invalid data or malformed request |
+| `401` | Unauthenticated |
+| `403` | Unauthorized (insufficient permissions) |
+| `404` | Resource not found |
+| `500` | Internal server error |
 
 ---
