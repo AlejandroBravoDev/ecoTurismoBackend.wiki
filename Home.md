@@ -2,33 +2,33 @@
 
 ### EcoTurismoRisaralda — Backend
 
-Este repositorio contiene el **backend** de la plataforma EcoTurismoRisaralda, desarrollado con **Laravel**. Se encarga de toda la lógica de negocio, autenticación, gestión de roles y exposición de la API REST que consume el frontend.
+This repository contains the **backend** of the EcoTurismoRisaralda platform, built with **Laravel**. It handles all business logic, authentication, role management, and exposes the REST API consumed by the frontend.
 
-El proyecto es de carácter formativo académico y está orientado a la promoción del ecoturismo en los 14 municipios del departamento de Risaralda, Colombia.
+This is an academic training project aimed at promoting ecotourism across the 14 municipalities of the Risaralda department, Colombia.
 
-> Repositorio frontend: `[https://github.com/AlejandroBravoDev/ecoTurismoFrontend.git]`
+> Frontend repository: `[https://github.com/AlejandroBravoDev/ecoTurismoFrontend.git]`
 
 ---
 
-### Usuarios del sistema
+### System Users
 
-| Rol | Descripción |
-|-----|-------------|
-| **Usuario** | Consulta lugares, hospedajes, deja reseñas y guarda favoritos. |
-| **Administrador** | Gestiona todo el contenido del sistema desde el panel administrativo. |
+| Role | Description |
+|------|-------------|
+| **User** | Browses locations and lodgings, submits reviews, and saves favorites. |
+| **Administrator** | Manages all system content from the admin panel. |
 
-### Autenticación
+### Authentication
 
-El sistema implementa autenticación basada en tokens con **Laravel Sanctum**:
+The system implements token-based authentication via **Laravel Sanctum**:
 
-- **Administrador** — acceso completo al panel de gestión.
-- **Usuario** — acceso a funcionalidades de consulta e interacción.
+- **Administrator** — full access to the management panel.
+- **User** — access to browsing and interaction features.
 
-### Repositorios
+### Repositories
 
-| Componente | Repositorio |
-|------------|-------------|
-| Backend (este repositorio) | `[https://github.com/AlejandroBravoDev/ecoTurismoBackend.git]` |
+| Component | Repository |
+|-----------|------------|
+| Backend (this repository) | `[https://github.com/AlejandroBravoDev/ecoTurismoBackend.git]` |
 | Frontend | `[https://github.com/AlejandroBravoDev/ecoTurismoFrontend.git]` |
 
 ---
