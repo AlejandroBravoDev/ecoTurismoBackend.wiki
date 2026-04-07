@@ -1,75 +1,40 @@
-## Pruebas
+## Testing
 
-### Tipos de pruebas realizadas
+### Types of Tests Performed
 
-#### Pruebas funcionales
+#### Functional Tests
 
-Se verificó que cada endpoint de la API respondiera correctamente según los criterios definidos:
+Each API endpoint was verified to respond correctly according to defined acceptance criteria:
 
-- Registro e inicio de sesión de usuarios.
-- Consulta de lugares y hospedajes (rutas públicas).
-- Publicación y eliminación de reseñas.
-- Gestión de favoritos.
-- CRUD completo de lugares y hospedajes (rutas de administrador).
+- User registration and login.
+- Browsing locations and lodgings (public routes).
+- Submitting and deleting reviews.
+- Managing favorites.
+- Full CRUD for locations and lodgings (admin routes).
 
-#### Pruebas manuales
+#### Manual Tests
 
-Las pruebas se ejecutaron de forma manual usando **Postman** y **Thunder Client**, simulando solicitudes reales desde el frontend.
+Tests were executed manually using **Postman** and **Thunder Client**, simulating real requests from the frontend.
 
-### Casos de prueba
+### Test Cases
 
-| ID | Endpoint | Método | Entrada | Resultado esperado | Resultado |
-|----|----------|--------|---------|---------------------|-----------|
-| CP-01 | `/api/register` | POST | Datos válidos | Usuario creado, token retornado | Correcto |
-| CP-02 | `/api/login` | POST | Credenciales válidas | Token de acceso retornado | Correcto |
-| CP-03 | `/api/login` | POST | Credenciales incorrectas | Error 401 | Correcto |
-| CP-04 | `/api/lugares` | GET | — | Listado de lugares en JSON | Correcto |
-| CP-05 | `/api/lugares/{id}` | GET | ID válido | Detalle del lugar en JSON | Correcto |
-| CP-06 | `/api/admin/lugares` | POST | Datos válidos + token admin | Lugar creado | Correcto |
-| CP-07 | `/api/admin/lugares/{id}` | DELETE | ID válido + token admin | Lugar eliminado | Correcto |
-| CP-08 | `/api/lugares/{id}/reviews` | POST | Texto + token usuario | Reseña publicada | Correcto |
-| CP-09 | `/api/favoritos/{id}` | POST | Token usuario | Lugar agregado a favoritos | Correcto |
-| CP-10 | `/api/logout` | POST | Token válido | Sesión cerrada, token invalidado | Correcto |
+| ID | Endpoint | Method | Input | Expected Result | Result |
+|----|----------|--------|-------|-----------------|--------|
+| TC-01 | `/api/register` | POST | Valid data | User created, token returned | Pass |
+| TC-02 | `/api/login` | POST | Valid credentials | Access token returned | Pass |
+| TC-03 | `/api/login` | POST | Invalid credentials | 401 error | Pass |
+| TC-04 | `/api/lugares` | GET | — | JSON list of locations | Pass |
+| TC-05 | `/api/lugares/{id}` | GET | Valid ID | JSON location detail | Pass |
+| TC-06 | `/api/admin/lugares` | POST | Valid data + admin token | Location created | Pass |
+| TC-07 | `/api/admin/lugares/{id}` | DELETE | Valid ID + admin token | Location deleted | Pass |
+| TC-08 | `/api/lugares/{id}/reviews` | POST | Text + user token | Review published | Pass |
+| TC-09 | `/api/favoritos/{id}` | POST | User token | Location added to favorites | Pass |
+| TC-10 | `/api/logout` | POST | Valid token | Session closed, token invalidated | Pass |
 
-### Resultados generales
+### Overall Results
 
-- Todos los endpoints principales respondieron correctamente.
-- Se identificaron y corrigieron errores durante el desarrollo antes de la entrega final.
-- La API cumple con los requisitos definidos en las historias de usuario.
+- All main endpoints responded correctly.
+- Bugs were identified and fixed during development prior to final delivery.
+- The API fulfills the requirements defined in the user stories.
 
-### Tipos de pruebas realizadas
-
-#### Pruebas funcionales
-
-Se verificó que cada endpoint de la API respondiera correctamente según los criterios definidos:
-
-- Registro e inicio de sesión de usuarios.
-- Consulta de lugares y hospedajes (rutas públicas).
-- Publicación y eliminación de reseñas.
-- Gestión de favoritos.
-- CRUD completo de lugares y hospedajes (rutas de administrador).
-
-#### Pruebas manuales
-
-Las pruebas se ejecutaron de forma manual usando **Postman** y **Thunder Client**, simulando solicitudes reales desde el frontend.
-
-### Casos de prueba
-
-| ID | Endpoint | Método | Entrada | Resultado esperado | Resultado |
-|----|----------|--------|---------|---------------------|-----------|
-| CP-01 | `/api/register` | POST | Datos válidos | Usuario creado, token retornado | Correcto |
-| CP-02 | `/api/login` | POST | Credenciales válidas | Token de acceso retornado | Correcto |
-| CP-03 | `/api/login` | POST | Credenciales incorrectas | Error 401 | Correcto |
-| CP-04 | `/api/lugares` | GET | — | Listado de lugares en JSON | Correcto |
-| CP-05 | `/api/lugares/{id}` | GET | ID válido | Detalle del lugar en JSON | Correcto |
-| CP-06 | `/api/admin/lugares` | POST | Datos válidos + token admin | Lugar creado | Correcto |
-| CP-07 | `/api/admin/lugares/{id}` | DELETE | ID válido + token admin | Lugar eliminado | Correcto |
-| CP-08 | `/api/lugares/{id}/reviews` | POST | Texto + token usuario | Reseña publicada | Correcto |
-| CP-09 | `/api/favoritos/{id}` | POST | Token usuario | Lugar agregado a favoritos | Correcto |
-| CP-10 | `/api/logout` | POST | Token válido | Sesión cerrada, token invalidado | Correcto |
-
-### Resultados generales
-
-- Todos los endpoints principales respondieron correctamente.
-- Se identificaron y corrigieron errores durante el desarrollo antes de la entrega final.
-- La API cumple con los requisitos definidos en las historias de usuario.
+---
